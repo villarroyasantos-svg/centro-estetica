@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de web y reservas · ejemplo</title>
+<meta name="claude:search" content="Propuesta de web de ejemplo para un centro de estética y depilación láser. Se puede probar la reserva online: elegir tratamiento, profesional, día y hora, verificar el teléfono y pagar una señal de demostración. Incluye un test para elegir tratamiento, tienda, regalo y panel de horarios. Estilo moderno en rosa y granate con animaciones suaves.">
+<style>
+:root{
+  --bg:#fbf7f3; --ink:#1d1517; --muted:#5f5054; --card:#ffffff; --line:#eadfdc;
+  --red:#c01f2f; --red-d:#98121f; --blush:#f8e6e6; --rose:#f2c9cf; --black:#150f11; --gold:#b8895a;
+  --ok:#1f7a4d; --shadow:0 10px 30px rgba(60,20,28,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#150f11; --ink:#f7eeee; --muted:#c7b6ba; --card:#201819; --line:#3a2d30; --blush:#2a1a1d; --rose:#4a2a30; --red:#ee4d5d; --red-d:#ff7a87; --gold:#d9a877; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0 0 .45em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6vw,3.9rem)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ribbon{background:#fff3c4;color:#4a3b00;text-align:center;padding:8px 16px;font-size:.88rem;border-bottom:1px solid #e9d68a}
+.banner{background:var(--black);color:#fff;text-align:center;padding:10px 16px;font-size:.95rem}
+.banner a{color:#ff9aa4;font-weight:700}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto}
+.logo{font-family:Georgia,serif;font-size:1.6rem;font-style:italic;text-decoration:none;line-height:1}
+.logo span{display:block;font:700 .58rem/1 system-ui;letter-spacing:.34em;text-transform:uppercase;color:var(--red);font-style:normal;margin-top:5px}
+.links{display:flex;gap:6px;align-items:center}
+.links>a,.drop>button{text-decoration:none;font:600 1rem system-ui;padding:10px 12px;border-radius:10px;background:none;border:0;color:var(--ink);cursor:pointer}
+.links>a:hover,.drop>button:hover,.links>a.on{background:var(--blush)}
+.links>a.btn{background:var(--red);color:#fff;padding:8px 20px;margin-left:6px}
+.links>a.btn:hover{background:var(--red-d)}
+.bookwrap>*{min-width:0}
+#sum{position:sticky;top:96px}
+.drop{position:relative}
+.drop-menu{display:none;position:absolute;top:100%;left:0;min-width:260px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.drop:hover .drop-menu,.drop:focus-within .drop-menu{display:block}
+.drop-menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.98rem}
+.drop-menu a:hover{background:var(--blush)}
+.burger{display:none;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:12px;min-height:48px;padding:0 14px;font:700 1rem system-ui}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 28px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 1.05rem system-ui;text-decoration:none;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn.wa{background:#1f8f4a;border-color:#1f8f4a}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:.95rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.art{width:100%;height:100%;display:block}
+.ph{position:relative;width:100%;height:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art-box{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.art-box .cap{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.88);color:#3a2428;font-size:.78rem;padding:4px 10px;border-radius:99px}
+.hero{padding:56px 0 36px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{font:700 .8rem system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.hero .lead{font-size:1.28rem;color:var(--muted);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .art-box{aspect-ratio:5/6}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.trust b{display:block;font-family:Georgia,serif;font-size:1.35rem;margin-bottom:4px}
+section.s{padding:56px 0}
+.sec-head{max-width:660px;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);text-decoration:none}
+.svc .img{aspect-ratio:16/10}
+.svc .b{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svc .price{margin-top:auto;font-weight:700;color:var(--red-d)}
+.todo{background:#fff3c4;color:#4a3b00;border-radius:6px;padding:1px 6px;font-size:.85em}
+.band{background:var(--black);color:#fff;border-radius:30px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.band h2{color:#fff}.band p{color:#dccfd2;margin:0}
+.band .btn{justify-self:end}
+.page-hero{padding:44px 0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.page-hero .art-box{aspect-ratio:16/11}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 22px 70px;position:relative}
+.steps3 div:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.list{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.list .r{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.list .r:last-child{border:0}
+.list .r small{display:block;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+.prod .img{aspect-ratio:1/1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+.card dt{font-weight:700}.card dd{margin:0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.map{aspect-ratio:16/9;border-radius:22px;background:repeating-linear-gradient(45deg,var(--blush),var(--blush) 12px,var(--rose) 12px,var(--rose) 24px);display:grid;place-items:center;color:#5a2630;font-weight:700;text-align:center;padding:14px}
+/* reserva */
+.bookwrap{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.book{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+.stepbar{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.stepbar button{flex:1;min-width:70px;border:0;background:none;padding:0;text-align:left;font:600 .85rem system-ui;color:var(--muted);cursor:pointer}
+.stepbar i{display:block;height:8px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.stepbar .on i{background:var(--red)}.stepbar .on{color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;min-height:62px;padding:12px 18px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:600 1.08rem system-ui;cursor:pointer}
+.opt:hover,.opt.sel{border-color:var(--red)}.opt.sel{background:var(--blush)}
+.opt small{display:block;font-weight:400;color:var(--muted)}
+.grp{font:700 .8rem system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pro{border:2px solid var(--line);border-radius:20px;background:var(--bg);padding:16px 10px;text-align:center;color:var(--ink);cursor:pointer;font:600 1rem system-ui}
+.pro:hover,.pro.sel{border-color:var(--red)}.pro.sel{background:var(--blush)}
+.pro .av{width:68px;height:68px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:700 1.5rem Georgia,serif;color:#fff}
+.pro small{display:block;font-weight:400;color:var(--muted)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead h3{margin:0}
+.calhead h3::first-letter{text-transform:uppercase}
+.calhead .btn{min-height:46px;padding:6px 18px}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{text-align:center;font:700 .8rem system-ui;color:var(--muted);padding:6px 0}
+.day{height:52px;border:2px solid transparent;border-radius:14px;background:var(--bg);color:var(--ink);font:600 1.02rem system-ui;cursor:pointer}
+.day:hover:not([disabled]){border-color:var(--red)}
+.day.sel{background:var(--red);color:#fff}
+.day.today{border-color:var(--gold)}
+.day[disabled]{background:transparent;color:var(--muted);opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.day.empty{visibility:hidden}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.hours .opt{justify-content:center;min-height:52px;padding:8px}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;min-height:56px;padding:12px 16px;font:1.08rem system-ui;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.sum{position:sticky;top:96px}
+.sum h3{margin-bottom:10px}
+.sum dl{margin:0 0 14px}.sum dt{font:700 .78rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px}.sum dd{margin:2px 0 0;font-weight:600}
+.help{padding-top:16px;border-top:1px dashed var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);margin-top:22px}
+.demo{font-size:.85rem;color:var(--muted)}
+.done{text-align:center;padding:12px 0}
+.done .check{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:2.3rem}
+.amts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.amts .opt{width:auto;min-width:96px;justify-content:center}
+footer{padding:44px 0 30px;margin-top:40px;background:var(--black);color:#d9cdd0;font-size:.95rem}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-bottom:20px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px;display:none;gap:8px}
+.dock .btn{flex:1;min-height:56px;padding:6px 8px;font-size:1rem}
+@media (max-width:900px){
+  .hero,.page-hero,.band,.contact,.bookwrap{grid-template-columns:minmax(0,1fr)}
+  .grid,.trust,.steps3,.grid.two{grid-template-columns:minmax(0,1fr)}
+  #sum{position:static;order:-1}
+  .stepbar button{min-width:0;font-size:.78rem}
+  .calhead h3{font-size:1.1rem}
+  .dow,.cal{gap:4px}
+  .day{height:46px;font-size:.95rem}
+  .burger{display:inline-flex;align-items:center}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 20px;flex-direction:column;align-items:stretch}
+  .links.open{display:flex}
+  .drop-menu{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 12px}
+  .drop>button{display:none}
+  .dock{display:flex}
+  .band .btn{justify-self:stretch}
+  .sum{position:static;order:-1}
+  .book{padding:18px}
+  footer .cols{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+}
+@media (min-width:901px){ body{padding-bottom:0} }
+
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pills .opt{width:auto;min-height:48px;justify-content:center}
+.wr{display:grid;grid-template-columns:112px 1fr 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.wr input[type=time]{min-height:44px;font:1rem system-ui;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.wr span{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;align-items:center}
+.wr .lb{grid-column:1/-1;font-size:.8rem;color:var(--muted);font-weight:600}
+.wr input[type=time]{width:100%;min-width:0;padding:6px 6px}
+.grid.two>.card.wide{grid-column:1/-1}
+.wide .wr{grid-template-columns:130px 1fr 1fr}
+.chk{display:flex;gap:8px;align-items:center;margin:0;font-weight:700}
+.chk input{width:22px;height:22px}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px;align-items:end}
+.frm label{margin:0 0 4px;font-size:.85rem}
+.frm input{width:100%;min-height:46px;font:1rem system-ui;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.note{background:var(--blush);border-radius:14px;padding:14px 16px;font-size:.95rem}
+.err{color:#b3261e;font-weight:600;margin-top:10px}
+.policy{background:var(--blush);border-radius:16px;padding:16px 18px;margin:14px 0}
+.ok{color:var(--ok);font-weight:700}
+@media (max-width:900px){.wr,.wide .wr{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== v5: pulido y movimiento ===== */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1 em,h2 em{font-style:italic;color:var(--red)}
+.herozone{position:relative;overflow:hidden}
+.herozone>.wrap{position:relative;z-index:1}
+.blobs{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.blobs i:nth-child(1){width:420px;height:420px;background:var(--rose);left:-120px;top:-100px}
+.blobs i:nth-child(2){width:360px;height:360px;background:#f6d9c4;right:-80px;top:80px}
+.blobs i:nth-child(3){width:300px;height:300px;background:var(--blush);left:40%;bottom:-140px}
+@media (prefers-color-scheme: dark){.blobs i:nth-child(2){background:#4a3026}}
+.hero .art-box{position:relative;box-shadow:0 30px 60px rgba(120,30,45,.18)}
+.chip{position:absolute;z-index:2;background:rgba(255,255,255,.94);color:#3a2428;border-radius:16px;padding:10px 16px;font:700 .92rem system-ui;box-shadow:0 12px 28px rgba(60,20,28,.18)}
+.chip small{display:block;font-weight:500;color:#7a6468;font-size:.78rem}
+.chip.c1{left:-14px;bottom:42px}
+.chip.c2{right:-10px;top:36px}
+.herobox{position:relative}
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--card);margin:26px 0 8px;padding:16px 0}
+.marq .mt{display:flex;gap:44px;width:max-content;font:italic 1.45rem Georgia,serif;color:var(--muted)}
+.marq .mt span:before{content:"✦";color:var(--red);font-style:normal;margin-right:44px;font-size:.9rem}
+.svc{transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(120,30,45,.16);border-color:var(--rose)}
+.svc .img{overflow:hidden}
+.svc .img>*{transition:transform .8s ease}
+.svc:hover .img>*{transform:scale(1.07)}
+.svc h3{transition:color .25s}
+.svc:hover h3{color:var(--red)}
+.btn{transition:transform .2s ease,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(192,31,47,.28)}
+.btn:active{transform:translateY(0)}
+.trust div{transition:transform .3s ease}
+.trust div:hover{transform:translateY(-4px)}
+.trust b:before{content:"✦ ";color:var(--red);font-size:.8em}
+.band{background:linear-gradient(120deg,#150f11,#3a141c 60%,#5a1822);position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03)}
+details{transition:border-color .25s,box-shadow .25s}
+details[open]{border-color:var(--rose);box-shadow:var(--shadow)}
+details summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font:400 1.8rem/1 system-ui;color:var(--red);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details[open]>*:not(summary){animation:fadeIn .45s ease both}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.qz .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.qz .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e5788a);border-radius:99px;transition:width .5s ease}
+.qz h3{font-size:1.6rem}
+.qz .opts{margin-top:14px}
+.qz .qa{animation:slideIn .45s ease both}
+.qz .res{animation:pop .6s cubic-bezier(.2,1.3,.4,1) both;text-align:center}
+.qz .res .big{font:italic 2.1rem Georgia,serif;color:var(--red);margin:6px 0 10px}
+.qz .res .ico{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:2.2rem;animation:float 4s ease-in-out infinite}
+.qzgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.stepsx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stepsx div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.stepsx b{display:block;font:italic 2.6rem Georgia,serif;color:var(--rose);line-height:1}
+.codebox{background:var(--blush);border-radius:16px;padding:16px 18px;margin-top:16px;animation:pop .5s both}
+.codebox input{max-width:220px;text-align:center;letter-spacing:.45em;font-size:1.6rem}
+.wa-bubble{background:#dcf8c6;color:#1b2b14;border-radius:16px 16px 16px 4px;padding:10px 14px;margin:10px 0 0;max-width:340px;font-size:.95rem;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:no-preference){
+ .blobs i:nth-child(1){animation:drift 14s ease-in-out infinite}
+ .blobs i:nth-child(2){animation:drift 18s ease-in-out infinite reverse}
+ .blobs i:nth-child(3){animation:drift 16s ease-in-out infinite}
+ .chip.c1{animation:float 5s ease-in-out infinite}
+ .chip.c2{animation:float 6s ease-in-out infinite .8s}
+ .marq .mt{animation:scroll 38s linear infinite}
+ .marq:hover .mt{animation-play-state:paused}
+ .hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .demo{animation:up .9s both}
+ .hero h1{animation-delay:.1s}.hero .lead{animation-delay:.22s}.hero .cta{animation-delay:.34s}.hero .demo{animation-delay:.46s}
+ .hero .herobox{animation:pop 1s .2s both}
+ .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+ .rv.in{opacity:1;transform:none}
+ .btn.pulse{animation:glow 2.6s ease-in-out infinite}
+}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(192,31,47,.35)}50%{box-shadow:0 0 0 14px rgba(192,31,47,0)}}
+@media (max-width:900px){
+ .qzgrid,.stepsx{grid-template-columns:minmax(0,1fr)}
+ .qz{padding:20px}
+ .chip.c1{left:8px}.chip.c2{right:8px}
+ .marq .mt{font-size:1.2rem;gap:30px}.marq .mt span:before{margin-right:30px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">PROPUESTA DE EJEMPLO · Nombre, datos, fotos, precios y equipo son de ejemplo y se sustituyen por los del centro · Amarillo = dato por completar · <a href="#/panel" style="color:#4a3b00;font-weight:700">Ver el panel del equipo →</a></div>
+<div class="banner"><b>Navidad y Reyes</b> · Tarjeta regalo digital: le llega al momento o el día que tú elijas · <a href="#/regalar">Elegir regalo</a></div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#/">Tu Centro<span>Estética y láser</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menú</button>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#/faciales" data-r="faciales">Faciales</a>
+      <a href="#/corporal" data-r="corporal">Corporal y masajes</a>
+      <a href="#/laser" data-r="laser">Láser</a>
+      <a href="#/test" data-r="test">Test</a>
+      <div class="drop"><button type="button">Más ▾</button>
+        <div class="drop-menu" id="dropmenu"></div></div>
+      <a href="#/regalar" data-r="regalar">Regalar</a>
+      <a href="#/tienda" data-r="tienda">Tienda</a>
+      <a class="btn sm" href="#/reserva">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b style="font:italic 1.4rem Georgia,serif;color:#fff">Tu Centro de Estética</b><p>Calle de ejemplo, 1 · Zaragoza<br>Horario de ejemplo: lunes a viernes 10:00–19:00 <span class="todo">confirmar</span></p></div>
+      <div><b>Contacto</b><p><a href="#/contacto">000 000 000</a><br><a href="#/contacto">info@tucentro.example</a></p></div>
+      <div><b>Enlaces</b><p><a href="#/reserva">Pedir cita</a><br><a href="#/tienda">Tienda</a><br><a href="#/blog">Blog</a><br><a href="#/contacto">Contacto</a><br><a href="#/panel">Acceso personal (panel)</a></p></div>
+    </div>
+    <div>Propuesta de ejemplo, no es una web real. Nombre, datos de contacto, fotos de Unsplash, precios, equipo y condiciones son ilustrativos y se sustituyen por los del centro.</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn" href="#/reserva">Pedir cita</a>
+  <a class="btn wa" href="#/contacto">WhatsApp</a>
+  <a class="btn alt" href="#/contacto">Llamar</a>
+</div>
+
+<script>
+(function(){
+/* ---------- ilustraciones (no son fotos: se sustituyen por las reales) ---------- */
+var PAL={laser:['#fde6e8','#ee9aa7'],facial:['#fff0e3','#f2b995'],corporal:['#eef1e4','#a9b98d'],vasc:['#efe7f6','#b79ad3'],mirada:['#e9e3f3','#8d79b8'],acne:['#e3f1f5','#86bccb'],micro:['#f8e8de','#d49a7c'],manos:['#fde8ea','#ee9aa3'],cera:['#fff1d6','#efbb62'],regalo:['#1f1416','#8c1a28'],tienda:['#f9ece6','#e6b3a2'],blog:['#f3ebe6','#cdb3a4'],contacto:['#fbe9e9','#e8a5ad'],hero:['#fde6e8','#e98c9b']};
+var SH={
+ laser:'<g fill="none" stroke="#fff" stroke-width="2" opacity=".6"><circle cx="270" cy="150" r="46"/><circle cx="270" cy="150" r="88"/><circle cx="270" cy="150" r="130"/></g><circle cx="270" cy="150" r="20" fill="#fff" opacity=".95"/><path d="M60 310C95 210 120 120 160 -10" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/><path d="M110 310C145 215 170 130 210 -10" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>',
+ facial:'<ellipse cx="200" cy="150" rx="70" ry="94" fill="#fff" opacity=".35" stroke="#fff" stroke-width="4"/><path d="M150 120q18-14 36 0M214 120q18-14 36 0M178 205q22 14 44 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M330 60c0 0-22 34-22 50a22 22 0 0044 0c0-16-22-50-22-50z" fill="#fff" opacity=".85"/><path d="M60 190c0 0-14 22-14 32a14 14 0 0028 0c0-10-14-32-14-32z" fill="#fff" opacity=".7"/>',
+ corporal:'<ellipse cx="200" cy="238" rx="96" ry="26" fill="#fff" opacity=".9"/><ellipse cx="200" cy="202" rx="72" ry="22" fill="#fff" opacity=".75"/><ellipse cx="200" cy="172" rx="48" ry="17" fill="#fff" opacity=".6"/><path d="M286 120c40-30 74-20 84 4-30 24-64 26-84-4z" fill="#fff" opacity=".6"/><path d="M286 120c26-6 50-6 84 4" stroke="#7d8e62" stroke-width="2" fill="none"/>',
+ vasc:'<g fill="none" stroke="#fff" stroke-width="3" opacity=".8"><path d="M40 90c60-50 100 50 160 0s100 50 160 0"/><path d="M40 150c60-50 100 50 160 0s100 50 160 0" opacity=".6"/><path d="M40 210c60-50 100 50 160 0s100 50 160 0" opacity=".4"/></g>',
+ mirada:'<path d="M80 150Q200 60 320 150Q200 240 80 150Z" fill="#fff" opacity=".3" stroke="#fff" stroke-width="5"/><circle cx="200" cy="150" r="40" fill="#fff" opacity=".92"/><circle cx="200" cy="150" r="17" fill="#5a4580"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M110 118l-16-22M150 98l-8-28M200 90v-30M250 98l8-28M290 118l16-22"/></g>',
+ acne:'<g fill="#fff"><path d="M200 40l12 52 52 12-52 12-12 52-12-52-52-12 52-12z" opacity=".95"/><path d="M310 150l7 26 26 7-26 7-7 26-7-26-26-7 26-7z" opacity=".75"/><path d="M92 190l5 18 18 5-18 5-5 18-5-18-18-5 18-5z" opacity=".7"/></g>',
+ micro:'<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M70 150Q130 90 200 112" stroke-width="12" opacity=".9"/><path d="M215 112Q285 90 335 150" stroke-width="12" opacity=".9"/><path d="M80 215Q200 255 320 215" stroke-width="5" opacity=".55"/></g>',
+ manos:'<g transform="translate(200 160)" fill="#fff"><ellipse rx="22" ry="62" opacity=".9"/><ellipse rx="22" ry="62" transform="rotate(40)" opacity=".75"/><ellipse rx="22" ry="62" transform="rotate(-40)" opacity=".75"/><ellipse rx="22" ry="62" transform="rotate(80)" opacity=".55"/><ellipse rx="22" ry="62" transform="rotate(-80)" opacity=".55"/></g><circle cx="200" cy="160" r="16" fill="#d96a79"/>',
+ cera:'<circle cx="200" cy="150" r="48" fill="#fff" opacity=".95"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M200 60v-30M200 240v30M110 150H80M290 150h30M136 86l-20-20M264 86l20-20M136 214l-20 20M264 214l20 20"/></g>',
+ regalo:'<rect x="110" y="130" width="180" height="120" rx="10" fill="#fff" opacity=".1" stroke="#fff" stroke-width="3"/><rect x="100" y="104" width="200" height="38" rx="8" fill="#fff" opacity=".18" stroke="#fff" stroke-width="3"/><path d="M200 104v146M200 104c-40-50-80-30-60 0M200 104c40-50 80-30 60 0" stroke="#ff8a96" stroke-width="7" fill="none" stroke-linecap="round"/>',
+ tienda:'<rect x="168" y="96" width="64" height="140" rx="16" fill="#fff" opacity=".92"/><rect x="184" y="62" width="32" height="40" rx="6" fill="#fff" opacity=".7"/><rect x="178" y="140" width="44" height="56" rx="6" fill="#d9777f" opacity=".5"/><circle cx="300" cy="90" r="10" fill="#fff" opacity=".6"/><circle cx="96" cy="200" r="14" fill="#fff" opacity=".5"/>',
+ blog:'<g fill="#fff" opacity=".85"><rect x="120" y="70" width="160" height="14" rx="7"/><rect x="120" y="102" width="130" height="10" rx="5" opacity=".7"/><rect x="120" y="128" width="150" height="10" rx="5" opacity=".7"/><rect x="120" y="154" width="110" height="10" rx="5" opacity=".7"/></g><circle cx="300" cy="210" r="30" fill="#fff" opacity=".4"/>',
+ contacto:'<path d="M200 40c-48 0-80 34-80 78 0 56 80 132 80 132s80-76 80-132c0-44-32-78-80-78z" fill="#fff" opacity=".9"/><circle cx="200" cy="118" r="28" fill="#d9777f"/>',
+ hero:'<g fill="none" stroke="#fff" opacity=".6" stroke-width="2"><circle cx="300" cy="120" r="50"/><circle cx="300" cy="120" r="100"/><circle cx="300" cy="120" r="150"/></g><circle cx="300" cy="120" r="24" fill="#fff"/><path d="M60 330C110 220 140 130 190 -10" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/><path d="M130 330C180 225 210 140 260 -10" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/><g transform="translate(110 250) scale(.9)" fill="#fff" opacity=".9"><circle r="22"/><circle cx="34" cy="-8" r="18" opacity=".7"/></g>'
+};
+var UN='https://images.unsplash.com/';
+var PH={hero:'photo-1700760933574-9f0f4ea9aa3b',laser:'photo-1785861433534-8cd4c7b994fa',facial:'photo-1761718210089-ba3bb5ccb54f',corporal:'photo-1600334129128-685c5582fd35',vasc:'photo-1587179790059-5f5d937fb87d',mirada:'photo-1589710751893-f9a6770ad71b',acne:'photo-1616394584738-fc6e612e71b9',micro:'photo-1718720410649-7524fcb0f0a5',manos:'photo-1632345031435-8727f6897d53',cera:'photo-1544717304-a2db4a7b16ee'};
+var TPH=['photo-1620916297397-a4a5402a3c6c','photo-1515377905703-c4788e51af15','photo-1585945037805-5fd82c2e60b1','photo-1552046122-03184de85e08','photo-1608571423902-eed4a5ad8108'];
+var BPH=['photo-1757689314932-bec6e9c39e51','photo-1761718209835-c8586b7dcac0','photo-1741522509438-a120c0bb5e88'];
+function art(k,alt,photo){var p=PAL[k]||PAL.hero,ph=photo||PH[k];
+ var svg='<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(alt||'Ilustración')+'"><defs><linearGradient id="g'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="400" height="300" fill="url(#g'+k+')"/>'+(SH[k]||'')+'</svg>';
+ if(!ph)return svg;
+ return '<div class="ph">'+svg+'<img loading="lazy" referrerpolicy="no-referrer" src="'+UN+ph+'?auto=format&fit=crop&w=900&q=70" alt="'+(alt||'')+'" onerror="this.remove()"></div>';}
+function box(k,cap,alt){return '<div class="art-box">'+art(k,alt)+(cap?'<span class="cap">'+cap+'</span>':'')+'</div>';}
+
+/* ---------- datos ---------- */
+var MARQ=['Láser SHR','Faciales','Corporal y masajes','Cejas y pestañas','Micropigmentación','Manos y pies','Tarjeta regalo'].map(function(x){return '<span>'+x+'</span>';}).join('');
+var TODO='<span class="todo">__ €</span>';
+var SV=[
+ {id:'laser',n:'Depilación láser SHR',g:'laser',art:'laser',d:'Indolora, eficaz y sin zonas muertas. Cabezal refrigerado a −60º, todo el año.',page:'laser',dur:'Según zona'},
+ {id:'facial',n:'Faciales',g:'faciales',art:'facial',d:'Tratamientos para el cuidado de la piel del rostro.',page:'faciales',dur:'60 min'},
+ {id:'corporal',n:'Corporal y masajes',g:'corporal',art:'corporal',d:'Relajación y cuidado del cuerpo con masajes y tratamientos corporales.',page:'corporal',dur:'60 min'},
+ {id:'vasc',n:'Arañas vasculares',g:'mas',art:'vasc',d:'Eliminación de arañas vasculares.',dur:'30 min'},
+ {id:'mirada',n:'Diseño y realce de la mirada',g:'mas',art:'mirada',d:'Cejas y pestañas para una mirada cuidada.',dur:'45 min'},
+ {id:'acne',n:'Laser Blue y acné',g:'mas',art:'acne',d:'Tratamiento del acné facial y corporal.',dur:'45 min'},
+ {id:'micro',n:'Micropigmentación',g:'mas',art:'micro',d:'Resultados naturales y duraderos.',dur:'90 min'},
+ {id:'manos',n:'Cuidado de manos y pies',g:'mas',art:'manos',d:'Manicura y pedicura.',dur:'60 min'},
+ {id:'cera',n:'Cera y rayos UVA',g:'mas',art:'cera',d:'Depilación tradicional a la cera y bronceado.',dur:'30 min'},
+ {id:'free',n:'Sesión gratuita de depilación SHR',g:'laser',art:'laser',d:'Prueba el láser SHR sin compromiso.',dur:'30 min'}
+];
+var STAFF=[
+ {id:'any',n:'Cualquiera disponible',r:'Te damos la primera hora libre',c:'#9a7b81'},
+ {id:'laura',n:'Laura',r:'Esteticista',c:'#c0576a'},
+ {id:'marta',n:'Marta',r:'Láser y facial',c:'#8d79b8'},
+ {id:'carmen',n:'Carmen',r:'Masajes y corporal',c:'#6f8c5c'},
+ {id:'sofia',n:'Sofía',r:'Cejas y pestañas',c:'#d49a7c'}
+];
+var PROD=[
+ {n:'Crema hidratante de día',d:'Cuidado de uso diario.',p:'32 €'},
+ {n:'Sérum iluminador',d:'Aporta luminosidad a tu rutina.',p:'45 €'},
+ {n:'Contorno de ojos',d:'Cuidado específico de la mirada.',p:'38 €'},
+ {n:'Ambientador de hogar',d:'Aroma suave para tu casa.',p:'24,90 €'},
+ {n:'Crema corporal nutritiva',d:'Hidratación para todo el cuerpo.',p:'29 €'}
+];
+var BLOG=[
+ {t:'Cómo preparar la piel antes de tu primera sesión de láser',e:'Ejemplo de entrada. Aquí iría el texto real del centro.'},
+ {t:'Cuidados después de un facial',e:'Ejemplo de entrada. Aquí iría el texto real del centro.'},
+ {t:'Ideas para regalar bienestar esta Navidad',e:'Ejemplo de entrada. Aquí iría el texto real del centro.'}
+];
+function svc(id){return SV.filter(function(s){return s.id===id;})[0];}
+
+/* ---------- vistas ---------- */
+function card(s){return '<a class="svc" href="#/reserva?s='+s.id+'"><div class="img">'+art(s.art,s.n)+'</div><div class="b"><h3>'+s.n+'</h3><p>'+s.d+'</p><div class="price">Desde '+TODO+'</div></div></a>';}
+function head(t,p){return '<div class="sec-head"><h2>'+t+'</h2>'+(p?'<p>'+p+'</p>':'')+'</div>';}
+var V={};
+V.home=function(){
+ return '<div class="herozone"><div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap"><div class="hero"><div><div class="eyebrow">Centro de estética · Zaragoza</div><h1>Depilación láser SHR <em>sin dolor</em></h1><p class="lead">Cabezal refrigerado a −60º. Resultados duraderos, sin zonas muertas y todo el año.</p><div class="cta"><a class="btn pulse" href="#/reserva?s=laser">Pedir cita en 1 minuto</a><a class="btn alt" href="#/reserva?s=free">Probar sesión gratuita</a></div><p class="demo" style="margin-top:14px">¿Prefieres hablar con una persona? <a href="#/contacto"><b>000 000 000</b></a></p></div>'+'<div class="herobox">'+box('hero','Foto de ejemplo','Depilación láser')+'<div class="chip c1">✓ Sin dolor<small>Cabezal refrigerado</small></div><div class="chip c2">★ Reserva online<small>Elige día y profesional</small></div></div></div></div></div>'+
+ '<div class="marq" aria-hidden="true"><div class="mt">'+MARQ+MARQ+'</div></div>'+
+ '<div class="wrap">'+
+ '<div class="trust"><div><b>Funciona</b>Centro de referencia en depilación láser en Zaragoza. Eficaz y sin zonas muertas.</div><div><b>Indoloro</b>Cabezal refrigerado a −60º para una depilación más agradable.</div><div><b>Todo el año</b>Depílate también en verano, sin esperas.</div></div></div>'+
+ '<section class="s"><div class="wrap">'+head('Nuestros tratamientos','Elige el que necesitas y reserva en tres pasos.')+'<div class="grid">'+SV.filter(function(s){return s.id!=='free';}).slice(0,6).map(card).join('')+'</div><p style="margin-top:22px"><a class="btn alt" href="#/mas">Ver todos los tratamientos</a></p></div></section>'+
+ '<section class="s" style="padding-top:0"><div class="wrap">'+head('Reservar es fácil','Sin crear cuenta ni contraseñas.')+'<div class="stepsx"><div><b>1</b><h3>Elige</h3><p>Tratamiento y profesional, con un toque.</p></div><div><b>2</b><h3>Escoge día y hora</h3><p>Calendario hasta 12 meses vista, solo con huecos reales.</p></div><div><b>3</b><h3>Confirma</h3><p>Código por WhatsApp y una pequeña señal. Listo.</p></div></div></div></section>'+
+ '<section class="s" style="padding-top:0"><div class="wrap"><div class="qzgrid"><div><div class="eyebrow">Test rápido</div><h2>¿Qué tratamiento <em>me conviene</em>?</h2><p style="color:var(--muted)">Tres preguntas y te recomendamos por dónde empezar. Sin compromiso.</p></div><div class="qz" id="qz"></div></div></div></section>'+
+ '<section class="s" style="padding-top:0"><div class="wrap"><div class="band"><div><h2>¿Quieres probar la depilación SHR?</h2><p>Pide tu sesión gratuita y compruébalo tú misma. <span class="todo">Condiciones por confirmar</span></p></div><a class="btn" href="#/reserva?s=free">Pedir mi sesión gratuita</a></div></div></section>'+
+ '<section class="s" style="padding-top:0"><div class="wrap">'+head('Preguntas frecuentes')+'<details><summary>¿Necesito crear una cuenta para reservar?</summary><p>No. Solo tu nombre y tu teléfono; te enviamos un código por WhatsApp para confirmar que es tuyo.</p></details><details><summary>¿Para qué es la señal?</summary><p>Asegura tu hora y se descuenta del precio del tratamiento. Si avisas con tiempo, te la devolvemos. <span class="todo">Condiciones por confirmar</span></p></details><details><summary>¿Puedo elegir con quién me atienden?</summary><p>Sí, y también puedes dejar que te asignemos la primera hora libre.</p></details><details><summary>¿Y si necesito cambiar la cita?</summary><p>Desde el enlace de tu confirmación o escribiéndonos por WhatsApp.</p></details></div></section>'+
+ '<section class="s" style="padding-top:0"><div class="wrap"><div class="grid two"><div class="card"><h3>Regala bienestar</h3><p>Tarjeta regalo digital: le llega al momento o el día que tú elijas.</p><a class="btn alt" href="#/regalar">Elegir regalo</a></div><div class="card"><h3>Tienda online</h3><p>Productos de cuidado facial y para el hogar del centro.</p><a class="btn alt" href="#/tienda">Ver la tienda</a></div></div></div></section>';
+};
+V.test=function(){return '<div class="wrap"><section class="s"><div class="sec-head"><div class="eyebrow">Test rápido</div><h1 style="font-size:clamp(2rem,5vw,3rem)">¿Qué tratamiento <em>me conviene</em>?</h1><p>Tres preguntas y te recomendamos por dónde empezar.</p></div><div class="qz" id="qz" style="max-width:760px"></div></section></div>';};
+V.laser=function(){
+ var zonas=['Axilas','Ingles','Piernas completas','Brazos','Labio superior','Espalda'];
+ return '<div class="wrap"><div class="page-hero"><div><div class="eyebrow">Láser SHR</div><h1>Depilación láser SHR 100% indolora</h1><p class="lead" style="color:var(--muted);font-size:1.2rem">Nuestro servicio principal. Cabezal refrigerado a −60º: más agradable, eficaz y con resultados duraderos.</p><div class="cta"><a class="btn" href="#/reserva?s=laser">Pedir cita</a><a class="btn alt" href="#/reserva?s=free">Sesión gratuita</a></div></div>'+box('laser','Foto de ejemplo','Ilustración láser')+'</div>'+
+ '<section class="s"><div>'+head('Cómo funciona')+'<div class="steps3"><div><b>Valoración</b><br>Te explicamos el tratamiento y resolvemos tus dudas.</div><div><b>Sesión</b><br>Aplicamos el láser SHR con cabezal refrigerado.</div><div><b>Seguimiento</b><br>Te indicamos cuándo volver. <span class="todo">Pauta por confirmar</span></div></div></div></section>'+
+ '<section class="s" style="padding-top:0">'+head('Precios por zona','Ejemplo de tarifas visibles. Se sustituyen por los precios reales del centro.')+'<div class="list">'+zonas.map(function(z){return '<div class="r"><div><b>'+z+'</b></div><div>'+TODO+' <a class="btn sm" href="#/reserva?s=laser">Reservar</a></div></div>';}).join('')+'</div></section>'+
+ '<section class="s" style="padding-top:0">'+head('Preguntas frecuentes')+'<details><summary>¿Duele?</summary><p>El cabezal se refrigera a −60º para que la depilación sea más agradable.</p></details><details><summary>¿Se puede hacer en verano?</summary><p>Sí, el láser SHR se puede hacer todo el año.</p></details><details><summary>¿Cuántas sesiones hacen falta?</summary><p><span class="todo">Respuesta por confirmar con el centro</span></p></details></section></div>';
+};
+function listPage(k,eyebrow,title,desc,items){
+ return '<div class="wrap"><div class="page-hero"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="lead" style="color:var(--muted);font-size:1.2rem">'+desc+'</p><div class="cta"><a class="btn" href="#/reserva?s='+k+'">Pedir cita</a></div></div>'+box(k,'Foto de ejemplo',title)+'</div><section class="s" style="padding-top:20px">'+head('Carta de tratamientos','Ejemplos a sustituir por la carta real.')+'<div class="list">'+items.map(function(i){return '<div class="r"><div><b>'+i[0]+'</b><small>'+i[1]+'</small></div><div>'+TODO+' <a class="btn sm" href="#/reserva?s='+k+'">Reservar</a></div></div>';}).join('')+'</div></section></div>';
+}
+V.faciales=function(){return listPage('facial','Faciales','Faciales a medida','Tratamientos para el cuidado de la piel del rostro.',[['Limpieza facial','Ejemplo · 60 min'],['Facial hidratante','Ejemplo · 60 min'],['Facial antiedad','Ejemplo · 75 min']]);};
+V.corporal=function(){return listPage('corporal','Corporal y masajes','Corporal y masajes','Un rato para ti: relajación y cuidado del cuerpo.',[['Masaje relajante','Ejemplo · 60 min'],['Masaje descontracturante','Ejemplo · 60 min'],['Tratamiento corporal','Ejemplo · 60 min']]);};
+V.mas=function(){return '<div class="wrap"><section class="s">'+head('Más tratamientos','Todo lo que ofrece el centro.')+'<div class="grid">'+SV.filter(function(s){return s.g==='mas';}).map(card).join('')+'</div></section></div>';};
+V.regalar=function(){
+ return '<div class="wrap"><div class="page-hero"><div><div class="eyebrow">Navidad y Reyes</div><h1>El regalo que no acaba en un cajón</h1><p class="lead" style="color:var(--muted);font-size:1.2rem">Un facial, un masaje o el importe que tú elijas. Le llega por email al momento, o el mismo 24 de diciembre o 6 de enero, con tu dedicatoria. Sin envíos ni esperas.</p><div class="amts" id="amts"></div><div class="cta"><button class="btn" data-act="gift">Elegir su regalo</button></div><p class="demo" id="giftmsg"></p></div>'+box('regalo','[Imagen de la tarjeta]','Tarjeta regalo')+'</div></div>';
+};
+V.tienda=function(){
+ return '<div class="wrap"><section class="s">'+head('Tienda online','Productos destacados.')+'<div class="grid">'+PROD.map(function(p,i){return '<div class="svc prod"><div class="img">'+art('tienda',p.n,TPH[i])+'</div><div class="b"><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="price">'+p.p+' <small style="font-weight:400;color:var(--muted)">IVA incluido</small></div><button class="btn alt sm" data-act="cart">Añadir al carrito</button></div></div>';}).join('')+'</div><p class="demo" id="cartmsg" style="margin-top:16px"></p></section></div>';
+};
+V.blog=function(){
+ return '<div class="wrap"><section class="s">'+head('Últimas noticias','Entérate de todas las novedades de estética.')+'<div class="grid">'+BLOG.map(function(b,i){return '<article class="svc"><div class="img">'+art('blog',b.t,BPH[i])+'</div><div class="b"><h3>'+b.t+'</h3><p>'+b.e+'</p></div></article>';}).join('')+'</div></section></div>';
+};
+V.contacto=function(){
+ return '<div class="wrap"><section class="s">'+head('Dónde estamos')+'<div class="contact"><div class="card"><h3>Tu Centro de Estética</h3><dl><dt>Dirección</dt><dd>Calle de ejemplo, 1 · Zaragoza</dd><dt>Teléfono</dt><dd><a href="#/contacto">000 000 000</a></dd><dt>Email</dt><dd><a href="#/contacto">info@tucentro.example</a></dd></dl><div class="cta"><a class="btn wa sm" href="#/contacto">WhatsApp</a><a class="btn sm" href="#/reserva">Pedir cita</a></div></div><div class="card"><h3>Horario</h3><dl><dt>Lunes a viernes</dt><dd>10:00 – 19:00</dd><dt>Sábado</dt><dd>10:00 – 13:00 <span class="todo">confirmar</span></dd><dt>Domingo</dt><dd>Cerrado</dd></dl></div></div><div class="map" style="margin-top:20px">[Aquí iría el mapa de Google con la ubicación]</div></section></div>';
+};
+
+/* ---------- reserva ---------- */
+var MIN={laser:30,facial:60,corporal:60,vasc:30,mirada:45,acne:45,micro:90,manos:60,cera:30,free:30};
+var now=new Date();now.setHours(0,0,0,0);
+var minD=new Date(now.getTime()+86400000);
+var maxD=new Date(now.getFullYear(),now.getMonth()+12,now.getDate());
+var DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+var ORD=[1,2,3,4,5,6,0];
+function iso(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+function parseISO(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function tmin(s){var a=s.split(':');return (+a[0])*60+(+a[1]);}
+function mt(m){var h=(m/60)|0,mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;}return Math.abs(h);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fdate(d,o){return d.toLocaleDateString('es-ES',o||{weekday:'long',day:'numeric',month:'long'});}
+
+/* almacén: localStorage si se puede, memoria si no */
+var mem=null;
+function wkd(spec){var w=[];for(var i=0;i<7;i++){var s=spec[i];w.push(s?{on:true,a:s[0],b:s[1],c:s[2]||'',d:s[3]||''}:{on:false,a:'10:00',b:'14:00',c:'15:00',d:'19:00'});}return w;}
+function defaults(){
+ var y=now.getFullYear(),blk=new Date(now.getTime()+6*86400000);
+ var L=['10:00','14:00','15:00','19:00'];
+ return {
+  cfg:{deposit:15,hours:24},
+  sch:{
+   laura:{week:wkd({1:L,2:L,3:L,4:L,5:L,6:['10:00','13:00']}),vac:[],blk:[{date:iso(blk),from:'11:00',to:'15:00',note:'Médico (ejemplo)'}]},
+   marta:{week:wkd({2:['10:00','19:00'],3:['10:00','19:00'],4:['10:00','19:00'],5:['10:00','19:00'],6:['10:00','13:00']}),vac:[{from:y+'-12-24',to:(y+1)+'-01-06',note:'Vacaciones de Navidad (ejemplo)'}],blk:[]},
+   carmen:{week:wkd({1:['10:00','14:00','16:00','19:00'],2:['10:00','14:00','16:00','19:00'],3:['10:00','14:00','16:00','19:00'],4:['10:00','14:00','16:00','19:00'],5:['10:00','14:00','16:00','19:00'],6:['10:00','13:00']}),vac:[],blk:[]},
+   sofia:{week:wkd({1:['11:00','14:00','16:00','19:00'],2:['11:00','14:00','16:00','19:00'],3:['11:00','14:00','16:00','19:00'],4:['11:00','14:00','16:00','19:00'],5:['11:00','14:00','16:00','19:00']}),vac:[],blk:[]}
+  },
+  bk:[]
+ };
+}
+function load(){
+ try{var r=localStorage.getItem('bm-demo-v3');if(r){var o=JSON.parse(r);if(o&&o.sch&&o.cfg&&o.bk)return o;}}catch(e){}
+ return mem;
+}
+function save(){mem=ST;try{localStorage.setItem('bm-demo-v3',JSON.stringify(ST));}catch(e){}}
+var ST=load()||defaults();
+
+/* disponibilidad real = horario - vacaciones - bloqueos - reservas */
+function ranges(sid,date){
+ var p=ST.sch[sid];if(!p)return[];
+ var di=iso(date);
+ if(p.vac.some(function(v){return di>=v.from&&di<=v.to;}))return[];
+ var d=p.week[date.getDay()];if(!d||!d.on)return[];
+ var out=[];
+ if(d.a&&d.b&&tmin(d.b)>tmin(d.a))out.push([tmin(d.a),tmin(d.b)]);
+ if(d.c&&d.d&&tmin(d.d)>tmin(d.c))out.push([tmin(d.c),tmin(d.d)]);
+ return out;
+}
+function busy(sid,date){
+ var p=ST.sch[sid],di=iso(date),out=[];
+ p.blk.forEach(function(b){if(b.date===di)out.push([b.from?tmin(b.from):0,b.to?tmin(b.to):1440]);});
+ ST.bk.forEach(function(k){if(k.staff===sid&&k.date===di)out.push([tmin(k.time),tmin(k.time)+k.dur]);});
+ for(var t=600;t<1140;t+=30){if(hash(di+sid+t)%10<2)out.push([t,t+30]);} /* reservas de ejemplo */
+ return out;
+}
+function slotsFor(date,sid,dur){
+ var ids=(sid==='any'||!sid)?['laura','marta','carmen','sofia']:[sid],set={};
+ ids.forEach(function(id){
+  var bz=busy(id,date);
+  ranges(id,date).forEach(function(r){
+   for(var t=r[0];t+dur<=r[1];t+=30){
+    var ok=!bz.some(function(b){return t<b[1]&&t+dur>b[0];});
+    if(ok){(set[t]=set[t]||[]).push(id);}
+   }
+  });
+ });
+ return Object.keys(set).map(Number).sort(function(a,b){return a-b;}).map(function(t){return {t:mt(t),ids:set[t]};});
+}
+function durOf(){return MIN[B.svc]||30;}
+function dayOk(d){
+ if(d<minD||d>maxD)return false;
+ return slotsFor(d,B.staff||'any',durOf()).length>0;
+}
+function newB(){return {step:1,svc:null,staff:null,y:minD.getFullYear(),m:minD.getMonth(),day:null,time:null,name:'',tel:'',email:'',acc:false,err:'',done:false,paid:0,sent:false,ok:false,cv:''};}
+var B=newB();
+var STEPS=['Tratamiento','Profesional','Fecha y hora','Tus datos','Señal'];
+
+function bookHTML(){
+ var h='',s=svc(B.svc);
+ if(B.done){
+  return '<div class="done"><div class="check">✓</div><h2>Así quedaría la confirmación</h2><p><b>'+s.n+'</b><br>'+fdate(B.day)+' a las '+B.time+'<br>Con '+esc(B.doneStaff)+'</p><p class="ok">Señal pagada (demostración): '+B.paid+' €</p><p>La señal se descuenta del precio del tratamiento. Recibirías un recordatorio por WhatsApp un día antes y podrías cambiar la cita desde el mismo mensaje.</p><p class="demo">Esto es solo una demostración: no se ha cobrado ni reservado nada real. La hora que has elegido ya no aparece libre para esa profesional.</p><button class="btn alt" data-act="reset">Hacer otra reserva</button></div>';
+ }
+ h+='<div class="stepbar">'+STEPS.map(function(n,i){return '<button data-go="'+(i+1)+'" class="'+(B.step>=i+1?'on':'')+'"><i></i>'+(i+1)+'. '+n+'</button>';}).join('')+'</div>';
+ if(B.step===1){
+  h+='<h2 style="font-size:1.7rem">¿Qué tratamiento quieres?</h2>';
+  [['laser','Láser'],['faciales','Faciales'],['corporal','Corporal'],['mas','Más tratamientos']].forEach(function(g){
+   var items=SV.filter(function(x){return x.g===g[0];});if(!items.length)return;
+   h+='<div class="grp">'+g[1]+'</div><div class="opts">'+items.map(function(x){return '<button class="opt'+(B.svc===x.id?' sel':'')+'" data-svc="'+x.id+'"><span>'+x.n+'<small>'+(MIN[x.id]||30)+' min</small></span><span>→</span></button>';}).join('')+'</div>';
+  });
+ }else if(B.step===2){
+  h+='<h2 style="font-size:1.7rem">¿Con quién quieres tu cita?</h2><p class="demo">Nombres de ejemplo: se sustituyen por el equipo real. Cada profesional tiene su propio horario.</p><div class="staff">'+STAFF.map(function(p){return '<button class="pro'+(B.staff===p.id?' sel':'')+'" data-staff="'+p.id+'"><div class="av" style="background:'+p.c+'">'+(p.id==='any'?'★':p.n[0])+'</div>'+p.n+'<small>'+p.r+'</small></button>';}).join('')+'</div><div class="row"><button class="btn alt" data-go="1">← Atrás</button></div>';
+ }else if(B.step===3){
+  var first=new Date(B.y,B.m,1),dim=new Date(B.y,B.m+1,0).getDate(),off=(first.getDay()+6)%7;
+  var prevOk=first>new Date(minD.getFullYear(),minD.getMonth(),1);
+  var nextOk=new Date(B.y,B.m+1,1)<=maxD;
+  h+='<h2 style="font-size:1.7rem">Elige el día y la hora</h2><p class="demo">Solo salen días y horas en los que la profesional trabaja y está libre. Puedes reservar hasta dentro de 12 meses.</p>';
+  h+='<div class="calhead"><button class="btn alt sm" data-mo="-1" '+(prevOk?'':'disabled')+' aria-label="Mes anterior">←</button><h3>'+fdate(first,{month:'long',year:'numeric'})+'</h3><button class="btn alt sm" data-mo="1" '+(nextOk?'':'disabled')+' aria-label="Mes siguiente">→</button></div>';
+  h+='<div class="dow">'+['L','M','X','J','V','S','D'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><div class="cal">';
+  for(var i=0;i<off;i++)h+='<button class="day empty" tabindex="-1" aria-hidden="true"></button>';
+  for(var d=1;d<=dim;d++){var dt=new Date(B.y,B.m,d),ok=dayOk(dt),sel=B.day&&iso(B.day)===iso(dt);
+   h+='<button class="day'+(sel?' sel':'')+(iso(dt)===iso(now)?' today':'')+'" data-d="'+d+'" '+(ok?'':'disabled')+' aria-label="'+fdate(dt)+'">'+d+'</button>';}
+  h+='</div>';
+  if(B.day){var sl=slotsFor(B.day,B.staff||'any',durOf());
+   h+='<div class="grp">Horas libres · '+fdate(B.day)+'</div>'+(sl.length?'<div class="hours">'+sl.map(function(x){return '<button class="opt'+(B.time===x.t?' sel':'')+'" data-t="'+x.t+'">'+x.t+'</button>';}).join('')+'</div>':'<p>No quedan horas este día.</p>');}
+  h+='<div class="row"><button class="btn alt" data-go="2">← Atrás</button>'+(B.day&&B.time?'<button class="btn" data-go="4">Siguiente →</button>':'')+'</div>';
+ }else if(B.step===4){
+  h+='<h2 style="font-size:1.7rem">Tus datos</h2><label for="n">Nombre</label><input id="n" type="text" autocomplete="name" value="'+esc(B.name)+'"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" value="'+esc(B.tel)+'"><label for="e">Email (opcional)</label><input id="e" type="email" autocomplete="email" value="'+esc(B.email)+'">'+(B.sent&&!B.ok?'<div class="codebox"><b>Te hemos enviado un código por WhatsApp al '+esc(B.tel)+'</b><div class="wa-bubble">Tu código para confirmar la cita es <b>4827</b></div><label for="cv">Escribe el código</label><input id="cv" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" value="'+esc(B.cv)+'"><p class="demo">Demostración: el código de ejemplo es 4827. Así comprobamos que el teléfono es real, sin pedirte crear una cuenta.</p></div>':'')+(B.ok?'<p class="ok" style="margin-top:14px">✓ Teléfono verificado</p>':'')+(B.err?'<p class="err">'+B.err+'</p>':'')+'<div class="row"><button class="btn alt" data-go="3">← Atrás</button><button class="btn" data-act="tosig">'+(B.ok?'Siguiente →':(B.sent?'Verificar y continuar':'Enviarme el código'))+'</button></div>';
+ }else{
+  h+='<h2 style="font-size:1.7rem">Confirma con una señal</h2><p>Para reservar tu hora pedimos una pequeña señal de <b>'+ST.cfg.deposit+' €</b>. Se descuenta del precio del tratamiento.</p>'+
+   '<div class="policy"><b>Condiciones de la señal</b><br>• Si anulas o cambias la cita con al menos <b>'+ST.cfg.hours+' horas</b> de antelación, te devolvemos la señal.<br>• Si no acudes o avisas más tarde, la señal no se devuelve.<br><span class="todo">Texto legal definitivo por revisar con un profesional</span></div>'+
+   '<label class="chk" style="margin:12px 0"><input id="acc" type="checkbox" '+(B.acc?'checked':'')+' style="width:24px;height:24px"> He leído y acepto las condiciones</label>'+
+   '<div class="note">Aquí se conectaría la pasarela de pago real (por ejemplo Redsys o Stripe). En esta demostración no se cobra nada ni se piden datos de tarjeta.</div>'+
+   '<div class="row"><button class="btn alt" data-go="4">← Atrás</button><button id="paybtn" class="btn" data-act="pay" '+(B.acc?'':'disabled')+'>Pagar señal de '+ST.cfg.deposit+' € y confirmar</button></div>';
+ }
+ h+='<div class="help">¿Prefieres que te ayudemos? <a class="btn wa sm" href="#/contacto">WhatsApp</a><a class="btn alt sm" href="#/contacto">Llamar</a></div>';
+ return h;
+}
+function sumHTML(){
+ var s=svc(B.svc),p=STAFF.filter(function(x){return x.id===B.staff;})[0];
+ return '<div class="card sum"><h3>Tu cita</h3><dl><dt>Tratamiento</dt><dd>'+(s?s.n:'—')+'</dd><dt>Profesional</dt><dd>'+(p?p.n:'—')+'</dd><dt>Fecha</dt><dd>'+(B.day?fdate(B.day):'—')+'</dd><dt>Hora</dt><dd>'+(B.time||'—')+'</dd><dt>Señal</dt><dd>'+ST.cfg.deposit+' €</dd></dl><p class="demo">Demostración: no reserva ni cobra nada.</p></div>';
+}
+V.reserva=function(q){
+ if(q&&q.s&&svc(q.s)&&B.svc!==q.s){B=newB();B.svc=q.s;B.step=2;}
+ return '<div class="wrap"><section class="s"><div class="sec-head"><div class="eyebrow">Reserva online</div><h1 style="font-size:clamp(2rem,5vw,3rem)">Pide tu cita</h1><p>Elige tratamiento, profesional y el día que quieras, este mes o dentro de seis. Confirmas con una pequeña señal que se descuenta del precio.</p></div><div class="bookwrap"><div class="book" id="book" aria-live="polite">'+bookHTML()+'</div><div id="sum">'+sumHTML()+'</div></div></section></div>';
+};
+function refreshBook(){var b=document.getElementById('book');if(!b)return;b.innerHTML=bookHTML();document.getElementById('sum').innerHTML=sumHTML();}
+
+/* ---------- panel del centro ---------- */
+var PS='laura';
+var AUTH=null;
+V.panelInner=function(){
+ var p=ST.sch[PS],n=STAFF.filter(function(x){return x.id===PS;})[0].n;
+ var h='<div class="wrap"><section class="s"><div class="sec-head"><div class="eyebrow">Panel del centro</div><h1 style="font-size:clamp(2rem,5vw,3rem)">Horarios y reservas</h1><div class="note">Demostración: en la versión real solo entraría el personal, con usuario y contraseña, y los cambios se guardarían en el servidor para todos los dispositivos. Aquí se guardan solo en este navegador. Prueba a cambiar algo y mira cómo cambia el calendario de reserva.</div></div>';
+ h+=(AUTH==='jefa'?'<div class="pills">'+STAFF.filter(function(x){return x.id!=='any';}).map(function(x){return '<button class="opt'+(PS===x.id?' sel':'')+'" data-ps="'+x.id+'">'+x.n+'</button>';}).join('')+'</div>':'<p class="note">Has entrado como <b>equipo (Laura)</b>: solo ves y cambias tu propio horario.</p>');
+ h+='<div class="grid two"><div class="card wide"><h3>Horario semanal de '+n+'</h3><p class="demo">Marca los días que trabaja y las franjas de mañana y tarde. Deja la tarde en blanco si hace jornada continua.</p>';
+ ORD.forEach(function(i){var d=p.week[i];
+  h+='<div class="wr"><label class="chk"><input type="checkbox" data-w="'+i+'" data-f="on" '+(d.on?'checked':'')+'> '+DN[i]+'</label><span><b class="lb">Mañana</b><input type="time" step="1800" data-w="'+i+'" data-f="a" value="'+d.a+'"> – <input type="time" step="1800" data-w="'+i+'" data-f="b" value="'+d.b+'"></span><span><b class="lb">Tarde</b><input type="time" step="1800" data-w="'+i+'" data-f="c" value="'+d.c+'"> – <input type="time" step="1800" data-w="'+i+'" data-f="d" value="'+d.d+'"></span></div>';});
+ h+='<p id="saved" class="ok" style="margin:10px 0 0;min-height:1.6em"></p></div>';
+ h+='<div class="card"><h3>Vacaciones y ausencias largas</h3>'+(p.vac.length?p.vac.map(function(v,i){return '<div class="li"><span><b>'+fdate(parseISO(v.from),{day:'numeric',month:'short',year:'numeric'})+' → '+fdate(parseISO(v.to),{day:'numeric',month:'short',year:'numeric'})+'</b><br><small>'+esc(v.note)+'</small></span><button class="btn alt sm" data-delvac="'+i+'">Quitar</button></div>';}).join(''):'<p class="demo">Sin ausencias.</p>')+
+  '<div class="frm"><div><label for="vf">Desde</label><input id="vf" type="date"></div><div><label for="vt">Hasta</label><input id="vt" type="date"></div><div><label for="vm">Motivo</label><input id="vm" type="text" placeholder="Vacaciones"></div></div><button class="btn sm" data-act="addvac" style="margin-top:12px">Añadir ausencia</button>'+
+  '</div><div class="card"><h3>Bloqueos de un día u horas</h3>'+(p.blk.length?p.blk.map(function(b,i){return '<div class="li"><span><b>'+fdate(parseISO(b.date),{weekday:'short',day:'numeric',month:'short'})+' · '+(b.from?b.from+'–'+b.to:'todo el día')+'</b><br><small>'+esc(b.note)+'</small></span><button class="btn alt sm" data-delblk="'+i+'">Quitar</button></div>';}).join(''):'<p class="demo">Sin bloqueos.</p>')+
+  '<div class="frm"><div><label for="bd">Día</label><input id="bd" type="date"></div><div><label for="bf">Desde</label><input id="bf" type="time" step="1800"></div><div><label for="bt">Hasta</label><input id="bt" type="time" step="1800"></div><div><label for="bm">Motivo</label><input id="bm" type="text" placeholder="Médico"></div></div><p class="demo">Si dejas las horas en blanco, se bloquea el día entero.</p><button class="btn sm" data-act="addblk">Añadir bloqueo</button><p id="perr" class="err"></p></div></div>';
+ if(AUTH==='jefa'){h+='<div class="grid two" style="margin-top:20px"><div class="card"><h3>Señal y condiciones</h3><div class="frm"><div><label for="cd">Importe de la señal (€)</label><input id="cd" type="number" min="0" step="1" data-cfg="deposit" value="'+ST.cfg.deposit+'"></div><div><label for="ch">Devolución si avisa con (horas)</label><input id="ch" type="number" min="0" step="1" data-cfg="hours" value="'+ST.cfg.hours+'"></div></div><p class="demo">Quien reserva paga esta señal y la pierde si no acude y no avisa a tiempo. Cualquier condición hay que mostrarla clara antes del pago y revisarla con un asesor legal.</p></div>';
+ h+='<div class="card"><h3>Reservas recibidas (demo)</h3>'+(ST.bk.length?ST.bk.slice().reverse().map(function(k){var st=STAFF.filter(function(x){return x.id===k.staff;})[0];return '<div class="li"><span><b>'+esc(k.name)+'</b> · '+esc(svc(k.svc).n)+'<br><small>'+fdate(parseISO(k.date),{weekday:'short',day:'numeric',month:'short'})+' '+k.time+' · '+(st?st.n:'')+' · '+esc(k.tel)+'</small></span><button class="btn alt sm" data-delbk="'+k.id+'">Anular</button></div>';}).join(''):'<p class="demo">Aún no hay reservas. Haz una desde la página de reserva y aparecerá aquí.</p>')+'</div></div>';
+ }
+ h+='<p style="margin-top:24px">'+(AUTH==='jefa'?'<button class="btn alt sm" data-act="resetall">Restablecer datos de ejemplo</button> ':'')+'<button class="btn alt sm" data-act="logout">Cerrar sesión</button></p></section></div>';
+ return h;
+};
+V.panel=function(){return AUTH?V.panelInner():loginHTML();};
+function loginHTML(){return '<div class="wrap"><section class="s"><div class="card" id="loginbox" style="max-width:520px;margin:0 auto"><div class="eyebrow">Acceso del personal</div><h2 style="font-size:1.8rem">Panel del centro</h2><p>Zona privada: solo entra el personal autorizado.</p><label for="pin">PIN</label><input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="4"><p id="lerr" class="err"></p><div class="row"><button class="btn" data-login="jefa">Entrar como jefa</button><button class="btn alt" data-login="equipo">Entrar como equipo</button></div><p class="demo">Demostración: PIN de la jefa 1234 · PIN del equipo 0000. En la versión real habrá usuario y contraseña (con verificación en dos pasos para la jefa) y esta página no aparecerá en la web pública. La jefa lo ve y cambia todo; cada trabajadora solo su propio horario.</p></div></section></div>';}
+function rePanel(){var y=window.scrollY;app.innerHTML=V.panel();window.scrollTo(0,y);}
+
+
+/* ---------- test interactivo ---------- */
+var QQ=[
+ {q:'¿Qué te gustaría mejorar?',o:[['Quitarme el vello','laser'],['Cuidar la piel de la cara','facial'],['Relajarme y cuidar el cuerpo','corporal'],['Cejas, pestañas o manos','detalle']]},
+ {q:'¿Cuánto tiempo tienes?',o:[['Media hora, voy con prisa','30'],['Una hora','60'],['Todo el tiempo que haga falta','90']]},
+ {q:'¿Qué buscas sobre todo?',o:[['Algo rápido y práctico','rapido'],['Un rato para mí','mimo'],['Un resultado duradero','dura']]}
+];
+var Q={i:0,a:[]};
+function quizPick(){var a=Q.a;
+ var area=a[0],t=a[1],w=a[2],id,why;
+ if(area==='laser'){id='laser';why=w==='dura'?'El láser SHR da resultados duraderos y es el tratamiento estrella del centro.':'Cabezal refrigerado: más agradable y sin zonas muertas.';if(t==='30'&&w==='rapido'){id='free';why='Empieza con la sesión gratuita: son 30 minutos y compruebas el láser sin compromiso.';}}
+ else if(area==='facial'){id='facial';why=w==='mimo'?'Un facial es el rato perfecto para ti y tu piel.':'Un facial a medida según lo que necesite tu piel.';if(w==='dura'){id='micro';why='Para un resultado duradero en el rostro, la micropigmentación es lo que más dura.';}}
+ else if(area==='corporal'){id='corporal';why=w==='rapido'?'Un masaje o tratamiento corporal, aunque tengas poco tiempo.':'Relajación y cuidado del cuerpo, sin prisas.';}
+ else{if(w==='dura'){id='micro';why='Micropigmentación: cejas definidas y resultados naturales que duran.';}else if(w==='mimo'){id='manos';why='Manicura y pedicura: un rato de mimo para ti.';}else{id='mirada';why='Cejas y pestañas para una mirada cuidada, rápido y sin complicaciones.';}}
+ return {s:svc(id),why:why};}
+function quizHTML(){
+ if(Q.i>=QQ.length){var r=quizPick();
+  return '<div class="res"><div class="ico">✦</div><div class="eyebrow">Te recomendamos</div><div class="big">'+r.s.n+'</div><p>'+r.why+'</p><p class="demo">Orientativo: la esteticista lo confirma contigo en la cita.</p><div class="cta" style="justify-content:center"><a class="btn" href="#/reserva?s='+r.s.id+'">Reservar '+r.s.n.toLowerCase()+'</a><button class="btn alt" data-q="reset">Repetir el test</button></div></div>';}
+ var q=QQ[Q.i];
+ return '<div class="bar"><i style="width:'+Math.round(Q.i/QQ.length*100)+'%"></i></div><div class="qa" key="'+Q.i+'"><div class="eyebrow">Pregunta '+(Q.i+1)+' de '+QQ.length+'</div><h3>'+q.q+'</h3><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-q="'+i+'"><span>'+o[0]+'</span><span>→</span></button>';}).join('')+'</div>'+(Q.i>0?'<p style="margin:14px 0 0"><button class="btn alt sm" data-q="back">← Atrás</button></p>':'')+'</div>';}
+function quizRender(){var e=document.getElementById('qz');if(e)e.innerHTML=quizHTML();}
+function reveal(name){
+ if(name==='reserva'||name==='panel'||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ app.querySelectorAll('.svc,.trust div,.band,.card,.steps3 div,.stepsx div,.sec-head,details,.qz,.list,.contact>*').forEach(function(el){el.classList.add('rv');io.observe(el);});
+}
+
+/* ---------- router ---------- */
+var app=document.getElementById('app');
+var CUR=location.hash||'';
+function route(){
+ var h=CUR.replace(/^#\/?/,''),qs={},parts=h.split('?'),name=parts[0]||'home';
+ if(parts[1])parts[1].split('&').forEach(function(kv){var a=kv.split('=');qs[a[0]]=decodeURIComponent(a[1]||'');});
+ if(!V[name])name='home';
+ app.innerHTML=V[name](qs);
+ if(name!=='panel')AUTH=null;
+ if(name==='regalar')giftInit();
+ if(name==='home'||name==='test'){Q={i:0,a:[]};quizRender();}
+ reveal(name);
+ document.querySelectorAll('.links a[data-r]').forEach(function(a){a.classList.toggle('on',a.dataset.r===name);});
+ document.getElementById('links').classList.remove('open');
+ window.scrollTo(0,0);
+ document.title=(name==='home'?'':name.charAt(0).toUpperCase()+name.slice(1)+' · ')+'Propuesta de ejemplo';
+}
+var gift=50;
+function giftInit(){var a=document.getElementById('amts');if(!a)return;a.innerHTML=[25,50,75,100].map(function(v){return '<button class="opt'+(gift===v?' sel':'')+'" data-amt="'+v+'">'+v+' €</button>';}).join('');}
+document.getElementById('dropmenu').innerHTML=SV.filter(function(s){return s.g==='mas';}).map(function(s){return '<a href="#/reserva?s='+s.id+'">'+s.n+'</a>';}).join('')+'<a href="#/mas"><b>Ver todos</b></a>';
+
+function doPay(){
+ if(!B.acc)return;
+ var s=svc(B.svc),sl=slotsFor(B.day,B.staff||'any',durOf()).filter(function(x){return x.t===B.time;})[0];
+ if(!sl){B.step=3;B.time=null;B.err='';refreshBook();return;}
+ var sid=(B.staff==='any'||!B.staff)?sl.ids[0]:B.staff;
+ ST.bk.push({id:'b'+Date.now(),svc:B.svc,staff:sid,date:iso(B.day),time:B.time,dur:durOf(),name:B.name,tel:B.tel});
+ save();
+ B.doneStaff=STAFF.filter(function(x){return x.id===sid;})[0].n;
+ B.paid=ST.cfg.deposit;B.done=true;
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,a');if(!t)return;
+ if(t.id==='burger'){var l=document.getElementById('links');var o=l.classList.toggle('open');t.setAttribute('aria-expanded',o);return;}
+ var d=t.dataset;
+ if(d.q!==undefined){if(d.q==='reset'){Q={i:0,a:[]};}else if(d.q==='back'){Q.i=Math.max(0,Q.i-1);Q.a.pop();}else{Q.a.push(QQ[Q.i].o[+d.q][1]);Q.i++;}quizRender();return;}
+ if(d.amt){gift=+d.amt;giftInit();return;}
+ if(d.act==='gift'){document.getElementById('giftmsg').textContent='Demostración: aquí se elegiría el regalo ('+gift+' €) y se pagaría. No se ha enviado nada.';return;}
+ if(d.act==='cart'){document.getElementById('cartmsg').textContent='Demostración: producto añadido al carrito de ejemplo.';return;}
+ if(d.login){var pin=(document.getElementById('pin').value||'').trim(),need=d.login==='jefa'?'1234':'0000';if(pin===need){AUTH=d.login;if(AUTH==='equipo')PS='laura';rePanel();}else{document.getElementById('lerr').textContent='PIN incorrecto. En la demostración: jefa 1234, equipo 0000.';}return;}
+ if(d.act==='logout'){AUTH=null;rePanel();return;}
+ /* panel */
+ if(document.getElementById('saved')){
+  var pe=document.getElementById('perr'),pr=false;
+  if(d.ps){PS=d.ps;rePanel();return;}
+  if(d.delvac!==undefined){ST.sch[PS].vac.splice(+d.delvac,1);save();rePanel();return;}
+  if(d.delblk!==undefined){ST.sch[PS].blk.splice(+d.delblk,1);save();rePanel();return;}
+  if(d.delbk){ST.bk=ST.bk.filter(function(k){return k.id!==d.delbk;});save();rePanel();return;}
+  if(d.act==='resetall'){ST=defaults();save();rePanel();return;}
+  if(d.act==='addvac'){var f=document.getElementById('vf').value,to=document.getElementById('vt').value;
+   if(!f||!to||to<f){pe.textContent='Pon las fechas "desde" y "hasta" (la segunda no puede ser anterior).';return;}
+   ST.sch[PS].vac.push({from:f,to:to,note:document.getElementById('vm').value||'Ausencia'});save();rePanel();return;}
+  if(d.act==='addblk'){var bd=document.getElementById('bd').value,bf=document.getElementById('bf').value,bt=document.getElementById('bt').value;
+   if(!bd){pe.textContent='Elige el día que quieres bloquear.';return;}
+   if((bf&&!bt)||(!bf&&bt)||(bf&&bt&&bt<=bf)){pe.textContent='Revisa las horas: pon "desde" y "hasta" (o déjalas las dos en blanco para todo el día).';return;}
+   ST.sch[PS].blk.push({date:bd,from:bf,to:bt,note:document.getElementById('bm').value||'Bloqueo'});save();rePanel();return;}
+ }
+ if(!document.getElementById('book'))return;
+ var ch=false;
+ if(d.svc){if(B.svc!==d.svc){B.day=null;B.time=null;}B.svc=d.svc;B.step=2;ch=true;}
+ else if(d.staff){if(B.staff!==d.staff){B.day=null;B.time=null;}B.staff=d.staff;B.step=3;ch=true;}
+ else if(d.go){var g=+d.go;if(g<=B.step||(g===2&&B.svc)||(g===3&&B.svc&&B.staff)||(g===4&&B.time)){B.step=g;B.err='';ch=true;}}
+ else if(d.mo){var nm=new Date(B.y,B.m+(+d.mo),1);B.y=nm.getFullYear();B.m=nm.getMonth();ch=true;}
+ else if(d.d){B.day=new Date(B.y,B.m,+d.d);B.time=null;ch=true;}
+ else if(d.t){B.time=d.t;ch=true;}
+ else if(d.act==='tosig'){if(!B.name.trim()||!B.tel.trim()){B.err='Escribe tu nombre y tu teléfono para continuar.';}else if(B.ok){B.err='';B.step=5;}else if(!B.sent){B.sent=true;B.err='';}else if(B.cv.trim()==='4827'){B.ok=true;B.err='';B.step=5;}else{B.err='El código no coincide. En la demostración es 4827.';}ch=true;}
+ else if(d.act==='pay'){doPay();ch=true;}
+ else if(d.act==='reset'){B=newB();ch=true;}
+ if(ch){refreshBook();}
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.id==='n')B.name=t.value;else if(t.id==='t'){if(B.tel!==t.value){B.ok=false;B.sent=false;B.cv='';}B.tel=t.value;}else if(t.id==='e')B.email=t.value;else if(t.id==='cv')B.cv=t.value;
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.id==='acc'){B.acc=t.checked;var pb=document.getElementById('paybtn');if(pb)pb.disabled=!B.acc;return;}
+ if(t.dataset.w!==undefined){var day=ST.sch[PS].week[+t.dataset.w];day[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;save();var sv=document.getElementById('saved');if(sv)sv.textContent='✓ Guardado. El calendario de reservas ya usa este horario.';return;}
+ if(t.dataset.cfg){var v=Math.max(0,Math.round(+t.value||0));ST.cfg[t.dataset.cfg]=v;save();var sv2=document.getElementById('saved');if(sv2)sv2.textContent='✓ Guardado';}
+});
+window.addEventListener('hashchange',function(){CUR=location.hash||'';route();});
+window.addEventListener('popstate',function(){CUR=location.hash||'';route();});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#/"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;e.preventDefault();var hh=a.getAttribute('href');CUR=hh;try{history.pushState(null,'',hh);}catch(x){}route();},true);
+route();
+})();
+</script>
+</body>
+</html>
